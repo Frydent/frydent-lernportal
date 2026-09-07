@@ -40,6 +40,15 @@ window.FRYDENT_URLAUB = {
       maps: 'https://maps.google.com/?q=Paulinerstra%C3%9Fe+5+79848+Bonndorf',
       telText: '07703 1616',
       telHref: '+4977031616'
+    },
+    {
+      von: '2026-09-14',
+      bis: '2026-09-18',
+      name: 'Zahnarztpraxis Tisch-Rottensteiner',
+      adresse: 'Schulstraße 2, 79853 Lenzkirch',
+      maps: 'https://maps.google.com/?q=Schulstra%C3%9Fe+2+79853+Lenzkirch',
+      telText: '07653 961601',
+      telHref: '+497653961601'
     }
   ]
 
