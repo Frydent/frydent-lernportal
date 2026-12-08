@@ -5,6 +5,7 @@
    Test ausserhalb des Zeitraums: Adresse mit ?saison=advent aufrufen. */
 (function () {
   var MUETZE = true; /* Weihnachtsmütze auf dem Logo: true = an */
+  var KUGELN = false; /* Kugeln links (Desktop) und an der unteren Leiste (Handy): true = an */
   function aktiv() {
     var q = new URLSearchParams(location.search).get("saison");
     if (q) return q === "advent";
@@ -90,6 +91,43 @@
     window.addEventListener("resize", lage);
   }
 
+  /* Handy: Girlande an der Oberkante der unteren Leiste (Anrufen, Termin, E-Mail, Anfahrt),
+     kleine Kugeln hängen in den Lücken zwischen den Symbolen */
+  function mobilDeko() {
+    var bar = document.querySelector(".mobile-bar");
+    if (!bar || document.getElementById("fd-deko-m")) return;
+    var d = document.createElement("div");
+    d.id = "fd-deko-m";
+    d.setAttribute("aria-hidden", "true");
+    bar.appendChild(d);
+    if (getComputedStyle(bar).position === "static") bar.style.position = "relative";
+    var farben = [["#C8352B", "#7a1d17"], ["#D9A93A", "#8a6514"], ["#2E6B47", "#163624"], ["#2C4170", "#141f38"]];
+    function zeichne() {
+      var b = bar.getBoundingClientRect();
+      if (!b.width || getComputedStyle(bar).display === "none") { d.innerHTML = ""; return; }
+      var items = [].filter.call(bar.children, function (c) { return c !== d && c.getBoundingClientRect().width > 0; });
+      var w = Math.round(b.width), svg = '<svg width="' + w + '" height="34" viewBox="0 0 ' + w + ' 34" xmlns="http://www.w3.org/2000/svg">';
+      var pfad = "M0,2";
+      for (var x = 0; x < w; x += 40) pfad += " Q" + (x + 20) + ",9 " + (x + 40) + ",2";
+      for (var i = 0; i < items.length - 1; i++) {
+        var r1 = items[i].getBoundingClientRect(), r2 = items[i + 1].getBoundingClientRect();
+        var gx = Math.round((r1.right + r2.left) / 2 - b.left), l = [10, 16, 12][i % 3], f = farben[i % farben.length];
+        svg += '<g class="fd-kugel" style="transform-origin:' + gx + 'px 4px;animation-delay:' + (i * .3) + 's">' +
+          '<line x1="' + gx + '" y1="4" x2="' + gx + '" y2="' + (4 + l) + '" stroke="#C9A24A" stroke-width="1"/>' +
+          '<g transform="translate(' + gx + ',' + (4 + l + 9) + ') scale(.72)">' + kugel(f[0], f[1]) + '</g></g>';
+      }
+      svg += '<path d="' + pfad + '" fill="none" stroke="#2E5A3C" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="' + pfad + '" fill="none" stroke="#3F7A52" stroke-width="1.3" stroke-dasharray="2 3"/></svg>';
+      d.innerHTML = svg;
+    }
+    var css = document.createElement("style");
+    css.textContent = "#fd-deko-m{position:absolute;left:0;top:-3px;pointer-events:none;z-index:2;line-height:0}" +
+      "#fd-deko-m svg{display:block;overflow:visible}";
+    document.head.appendChild(css);
+    zeichne();
+    window.addEventListener("resize", zeichne);
+  }
+
   /* Weihnachtsmütze auf dem Initial des Logos (alle Bildschirmgrößen) */
   function muetze() {
     var logo = document.querySelector("header .logo-img") || document.querySelector("header img");
@@ -109,6 +147,6 @@
     a.appendChild(m);
   }
   if (!aktiv()) return;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { bau(); if (MUETZE) muetze(); });
-  else { bau(); if (MUETZE) muetze(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { if (KUGELN) { bau(); mobilDeko(); } if (MUETZE) muetze(); });
+  else { if (KUGELN) { bau(); mobilDeko(); } if (MUETZE) muetze(); }
 })();
