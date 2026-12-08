@@ -607,5 +607,6 @@ const tn=document.querySelector('.tab-nav');
 function checkScroll(){if(!tn)return;const atStart=tn.scrollLeft<8;const atEnd=tn.scrollLeft+tn.clientWidth>=tn.scrollWidth-8;tn.classList.toggle('scrolled-end',atEnd);tn.classList.toggle('scrolled-start',atStart);tn.classList.toggle('scrolled-both',atStart&&atEnd)}
 if(tn){tn.addEventListener('scroll',checkScroll);checkScroll()}
 </script>
+<script src="/saison-deko.js" defer></script>
 </body>
 </html>

@@ -505,5 +505,6 @@ function svGoTo(id,i){svCur[id]=i;svRender(id);}
 function svAuto(id,on){clearInterval(svTimers[id]);if(on)svTimers[id]=setInterval(function(){svCur[id]=(svCur[id]+1)%svData[id].length;svRender(id);},4000);}
 svRender('u');svRender('f');
 </script>
+<script src="/saison-deko.js" defer></script>
 </body>
 </html>
