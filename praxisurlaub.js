@@ -99,9 +99,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'Od {ws3} {d3}.{m3}.{y}',
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1}. – {d2}.{m2}.{y}',
-      reopen:'Od {wr3} {d3}.{m3}.{y} jesteśmy wypoczęci znów do Państwa dyspozycji.',
+      reopen:'Od {wr3} {d3}.{m3}.{y} znów jesteśmy do Państwa dyspozycji, wypoczęci i pełni energii.',
       gruss:'Życzymy Państwu wesołych Świąt i zdrowego nowego roku.',
-      ohne:'W tym czasie nie ma zastępstwa. W nagłych przypadkach pomoże Państwu stomatologiczny dyżur (0,039 €/min):',
+      ohne:'W tym czasie nie ma zastępstwa. W nagłych przypadkach pomoże Państwu dyżur stomatologiczny (0,039 €/min):',
       label:'Urlop gabinetu',
       sub:'Gabinet jest zamknięty do {d2}.{m2}.'
     },
@@ -128,9 +128,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'С {ws3} {d3}.{m3}.{y}',
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1} – {d2}.{m2}.{y}',
-      reopen:'С {wr3} {d3}.{m3}.{y} мы, отдохнувшие, снова в вашем распоряжении.',
+      reopen:'С {wr3} {d3}.{m3}.{y} мы снова в вашем распоряжении, отдохнувшие и полные сил.',
       gruss:'Желаем вам счастливого Рождества и здоровья в новом году.',
-      ohne:'В это время замещающего кабинета нет. В острых случаях обращайтесь в стоматологическую службу неотложной помощи (0,039 €/мин):',
+      ohne:'В это время замещающего врача нет. В острых случаях обращайтесь в стоматологическую службу неотложной помощи (0,039 €/мин):',
       label:'Отпуск',
       sub:'Кабинет закрыт до {d2}.{m2}.'
     },
@@ -144,7 +144,7 @@ window.FRYDENT_URLAUB = {
       period:'{d1}.{m1}. – {d2}.{m2}.{y}',
       reopen:'{d3} {M3} {y} {wl3} günü dinlenmiş olarak tekrar hizmetinizdeyiz.',
       gruss:'Mutlu Noeller ve sağlıklı bir yeni yıl dileriz.',
-      ohne:'Bu sürede yerimize bakan bir muayenehane yoktur. Acil şikâyetlerde diş hekimliği nöbet servisi size yardımcı olur (0,039 €/dk.):',
+      ohne:'Bu sürede yerimize bakan bir muayenehane yoktur. Acil şikâyetlerde nöbetçi diş hekimi hattını arayabilirsiniz (0,039 €/dk.):',
       label:'Muayenehane tatili',
       sub:'{d2}.{m2}. tarihine kadar kapalıyız.'
     },
