@@ -25,7 +25,7 @@ window.FRYDENT_URLAUB = {
 
   aktiv: true,
 
-  von:      '2026-12-24',   /* erster Urlaubstag        */
+  von:      '2026-12-23',   /* erster Urlaubstag        */
   bis:      '2027-01-10',   /* letzter Urlaubstag       */
   wiederAb: '2027-01-11',   /* erster Arbeitstag danach */
 
