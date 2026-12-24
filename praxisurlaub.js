@@ -25,13 +25,19 @@ window.FRYDENT_URLAUB = {
 
   aktiv: true,
 
-  von:      '2026-09-07',   /* erster Urlaubstag        */
-  bis:      '2026-09-23',   /* letzter Urlaubstag       */
-  wiederAb: '2026-09-24',   /* erster Arbeitstag danach */
+  von:      '2026-12-24',   /* erster Urlaubstag        */
+  bis:      '2027-01-10',   /* letzter Urlaubstag       */
+  wiederAb: '2027-01-11',   /* erster Arbeitstag danach */
 
   vorlaufTage: 21,          /* so viele Tage vorher wird der Hinweis eingeblendet */
 
+  /* Festtagsgruss ueber dem Urlaubsblock: 'weihnachten' oder '' (kein Gruss) */
+  gruss: 'weihnachten',
+
+  /* Bleibt die Liste leer, gibt es keine Vertretung. Dann zeigt der Block
+     statt der Vertreter automatisch die Notdienstnummer 01801 116 116. */
   vertretung: [
+    /* Muster:
     {
       von: '2026-09-07',
       bis: '2026-09-23',
@@ -40,16 +46,8 @@ window.FRYDENT_URLAUB = {
       maps: 'https://maps.google.com/?q=Paulinerstra%C3%9Fe+5+79848+Bonndorf',
       telText: '07703 1616',
       telHref: '+4977031616'
-    },
-    {
-      von: '2026-09-14',
-      bis: '2026-09-18',
-      name: 'Zahnarztpraxis Tisch-Rottensteiner',
-      adresse: 'Schulstraße 2, 79853 Lenzkirch',
-      maps: 'https://maps.google.com/?q=Schulstra%C3%9Fe+2+79853+Lenzkirch',
-      telText: '07653 961601',
-      telHref: '+497653961601'
     }
+    */
   ]
 
 };
@@ -72,7 +70,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'Ab {ws3} {d3}.{m3}.{y}',
       cardRange:'{d1}. {M1} – {d2}. {M2} {y}',
       period:'{d1}.{m1}. – {d2}.{m2}.{y}',
-      reopen:'Ab {wl3}, {d3}.{m3}.{y}, sind wir wieder für Sie da.',
+      reopen:'Ab {wl3}, {d3}.{m3}.{y}, sind wir erholt wieder für Sie da.',
+      gruss:'Wir wünschen Ihnen frohe Weihnachten und ein gesundes neues Jahr.',
+      ohne:'In dieser Zeit gibt es keine Praxisvertretung. Bei akuten Beschwerden hilft Ihnen der zahnärztliche Notdienst (0,039 €/Min.):',
       label:'Praxisurlaub',
       sub:'Unsere Praxis ist bis zum {d2}.{m2}. geschlossen.'
     },
@@ -84,7 +84,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'From {ws3} {d3} {M3} {y}',
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1} {M1} – {d2} {M2} {y}',
-      reopen:'From {wl3}, {d3} {M3} {y}, we will be here for you again.',
+      reopen:'From {wl3}, {d3} {M3} {y}, we will be back, rested and here for you again.',
+      gruss:'We wish you a merry Christmas and a healthy new year.',
+      ohne:'There is no substitute practice during this time. For acute problems, please call the dental emergency service (€0.039/min):',
       label:'Practice holiday',
       sub:'Our practice is closed until {d2} {M2}.'
     },
@@ -97,7 +99,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'Od {ws3} {d3}.{m3}.{y}',
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1}. – {d2}.{m2}.{y}',
-      reopen:'Od {wr3} {d3}.{m3}.{y} jesteśmy znów do Państwa dyspozycji.',
+      reopen:'Od {wr3} {d3}.{m3}.{y} jesteśmy wypoczęci znów do Państwa dyspozycji.',
+      gruss:'Życzymy Państwu wesołych Świąt i zdrowego nowego roku.',
+      ohne:'W tym czasie nie ma zastępstwa. W nagłych przypadkach pomoże Państwu stomatologiczny dyżur (0,039 €/min):',
       label:'Urlop gabinetu',
       sub:'Gabinet jest zamknięty do {d2}.{m2}.'
     },
@@ -109,7 +113,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'Din {ws3} {d3}.{m3}.{y}',
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1} – {d2}.{m2}.{y}',
-      reopen:'Din {wl3}, {d3}.{m3}.{y}, suntem din nou la dispoziția dumneavoastră.',
+      reopen:'Din {wl3}, {d3}.{m3}.{y}, suntem odihniți și din nou la dispoziția dumneavoastră.',
+      gruss:'Vă dorim Crăciun fericit și un an nou cu sănătate.',
+      ohne:'În această perioadă nu există cabinet înlocuitor. În cazuri acute vă ajută serviciul stomatologic de urgență (0,039 €/min):',
       label:'Concediu',
       sub:'Cabinetul este închis până la {d2}.{m2}.'
     },
@@ -122,7 +128,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'С {ws3} {d3}.{m3}.{y}',
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1} – {d2}.{m2}.{y}',
-      reopen:'С {wr3} {d3}.{m3}.{y} мы снова в вашем распоряжении.',
+      reopen:'С {wr3} {d3}.{m3}.{y} мы, отдохнувшие, снова в вашем распоряжении.',
+      gruss:'Желаем вам счастливого Рождества и здоровья в новом году.',
+      ohne:'В это время замещающего кабинета нет. В острых случаях обращайтесь в стоматологическую службу неотложной помощи (0,039 €/мин):',
       label:'Отпуск',
       sub:'Кабинет закрыт до {d2}.{m2}.'
     },
@@ -134,7 +142,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'{d3}.{m3}.{y} {ws3}’den itibaren',
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1}. – {d2}.{m2}.{y}',
-      reopen:'{d3} {M3} {y} {wl3} günü tekrar hizmetinizdeyiz.',
+      reopen:'{d3} {M3} {y} {wl3} günü dinlenmiş olarak tekrar hizmetinizdeyiz.',
+      gruss:'Mutlu Noeller ve sağlıklı bir yeni yıl dileriz.',
+      ohne:'Bu sürede yerimize bakan bir muayenehane yoktur. Acil şikâyetlerde diş hekimliği nöbet servisi size yardımcı olur (0,039 €/dk.):',
       label:'Muayenehane tatili',
       sub:'{d2}.{m2}. tarihine kadar kapalıyız.'
     },
@@ -146,7 +156,9 @@ window.FRYDENT_URLAUB = {
       tlWieder:'من {ws3} {d3}.{m3}.{y}',
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1} – {d2}.{m2}.{y}',
-      reopen:'اعتباراً من يوم {wl3} {d3}.{m3}.{y} نكون مجدداً في خدمتكم.',
+      reopen:'اعتباراً من يوم {wl3} {d3}.{m3}.{y} نعود إليكم بنشاط ونكون مجدداً في خدمتكم.',
+      gruss:'نتمنى لكم عيد ميلاد مجيداً وسنة جديدة مليئة بالصحة.',
+      ohne:'لا توجد عيادة بديلة خلال هذه الفترة. في الحالات الحادة يمكنكم الاتصال بخدمة طوارئ الأسنان (0,039 € للدقيقة):',
       label:'إجازة العيادة',
       sub:'العيادة مغلقة حتى {d2}.{m2}.'
     }
@@ -292,10 +304,28 @@ window.FRYDENT_URLAUB = {
     }
 
     var grid = block.querySelector('[data-fu="vertretung"]');
-    if (grid) {
+    var ohneVertretung = !(U.vertretung || []).length;
+    if (grid && ohneVertretung) {
+      /* keine Vertretung: Notdienstnummer statt Vertreterliste */
+      grid.innerHTML = '<div class="vertretung-item"><div class="v-name" style="font-weight:600;line-height:1.5;margin-bottom:10px">' +
+        esc(T.ohne) + '</div><a href="tel:01801116116" class="v-phone" dir="ltr">' + telSvg() + '01801 116 116</a></div>';
+      grid.style.gridTemplateColumns = '1fr';
+      var kopf = block.querySelector('.urlaub-header h3'); if (kopf) { kopf.textContent = T.label; }
+      var nd = block.querySelector('.urlaub-notdienst'); if (nd) { nd.style.display = 'none'; }
+    } else if (grid) {
       grid.innerHTML = vertretungHtml();
       /* bei nur einem Vertreter nicht auf halber Breite stehen lassen */
       grid.style.gridTemplateColumns = (U.vertretung || []).length < 2 ? '1fr' : '';
+    }
+
+    /* Festtagsgruss ueber der Karte */
+    var karte = block.querySelector('.urlaub-card');
+    if (U.gruss === 'weihnachten' && T.gruss && karte && !block.querySelector('.fu-gruss')) {
+      var g = document.createElement('p');
+      g.className = 'fu-gruss';
+      g.style.cssText = 'margin:0 0 1rem;padding:.95rem 1.15rem;border-radius:12px;background:#FBF6E6;border:1px solid #E7D7A6;color:#3A3020;font-weight:600;line-height:1.5;display:flex;gap:10px;align-items:center';
+      g.innerHTML = '<span aria-hidden="true" style="color:#B48A1E;font-size:1.25em;line-height:1">&#10022;</span><span>' + esc(T.gruss) + '</span>';
+      karte.parentNode.insertBefore(g, karte);
     }
 
     sortieren(block);
