@@ -143,7 +143,7 @@ window.FRYDENT_URLAUB = {
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1}. – {d2}.{m2}.{y}',
       reopen:'{d3} {M3} {y} {wl3} günü dinlenmiş olarak tekrar hizmetinizdeyiz.',
-      gruss:'Mutlu Noeller ve sağlıklı bir yeni yıl dileriz.',
+      gruss:'Size huzurlu günler ve sağlıklı, mutlu bir yeni yıl dileriz.',
       ohne:'Bu sürede yerimize bakan bir muayenehane yoktur. Acil şikâyetlerde nöbetçi diş hekimi hattını arayabilirsiniz (0,039 €/dk.):',
       label:'Muayenehane tatili',
       sub:'{d2}.{m2}. tarihine kadar kapalıyız.'
@@ -157,7 +157,7 @@ window.FRYDENT_URLAUB = {
       cardRange:'{d1} {M1} – {d2} {M2} {y}',
       period:'{d1}.{m1} – {d2}.{m2}.{y}',
       reopen:'اعتباراً من يوم {wl3} {d3}.{m3}.{y} نعود إليكم بنشاط ونكون مجدداً في خدمتكم.',
-      gruss:'نتمنى لكم عيد ميلاد مجيداً وسنة جديدة مليئة بالصحة.',
+      gruss:'نتمنى لكم أياماً هانئة وسنة جديدة مليئة بالصحة والسعادة.',
       ohne:'لا توجد عيادة بديلة خلال هذه الفترة. في الحالات الحادة يمكنكم الاتصال بخدمة طوارئ الأسنان (0,039 € للدقيقة):',
       label:'إجازة العيادة',
       sub:'العيادة مغلقة حتى {d2}.{m2}.'
