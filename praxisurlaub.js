@@ -338,3 +338,37 @@ window.FRYDENT_URLAUB = {
     document.addEventListener('DOMContentLoaded', render);
   } else { render(); }
 })();
+
+/* ============================================================
+   NEUJAHRSGRUSS IM JAHRESZEITENBILD
+   Vom 27.12. bis 6.1. zeigt das Adventsbild statt des
+   Weihnachtsgrusses einen Neujahrsgruss. Lichter und Schmuck
+   bleiben bis Dreikoenig, ab 7.1. kommt von allein das Winterbild.
+   Test: praxisinfo.html?neujahr=1
+   ============================================================ */
+(function () {
+  'use strict';
+  var n = new Date(), m = n.getMonth() + 1, t = n.getDate();
+  var test = /[?&]neujahr=1/.test(location.search);
+  if (!test && !((m === 12 && t >= 27) || (m === 1 && t <= 6))) { return; }
+  var G = {
+    de: ['Ein gutes neues Jahr!', 'mit Gesundheit, Glück und Zuversicht'],
+    en: ['Happy New Year!', 'with health, happiness and confidence'],
+    pl: ['Szczęśliwego Nowego Roku!', 'zdrowia, szczęścia i pomyślności'],
+    ro: ['Un An Nou fericit!', 'cu sănătate, fericire și încredere'],
+    ru: ['С Новым годом!', 'здоровья, счастья и уверенности'],
+    tr: ['Mutlu yıllar!', 'sağlık, mutluluk ve huzur dolu bir yıl'],
+    ar: ['عاماً جديداً سعيداً!', 'مليئاً بالصحة والسعادة']
+  };
+  function setzen() {
+    var lang = (document.documentElement.getAttribute('lang') || 'de').slice(0, 2).toLowerCase();
+    var g = G[lang] || G.de;
+    var bild = document.querySelector('.fd-saison[data-saison="advent"]');
+    if (!bild) { return; }
+    var gross = bild.querySelector('text[font-size="26"]');
+    var klein = bild.querySelector('text[font-size="12"][fill="#E8EEF6"]');
+    if (gross) { gross.textContent = g[0]; if (g[0].length > 22) { gross.setAttribute('font-size', '22'); } }
+    if (klein) { klein.textContent = g[1]; }
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', setzen); } else { setzen(); }
+})();
